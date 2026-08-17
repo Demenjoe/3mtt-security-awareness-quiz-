@@ -1,0 +1,61 @@
+```python
+import time
+
+class SecurityQuiz:
+    def __init__(self):
+        self.score = 0
+        self.questions = [
+            {
+                "question": "Which of the following is the most secure password?",
+                "options": ["A) password123", "B) Admin2023", "C) T#9q!Lp$z2", "D) mydogspot"],
+                "answer": "C"
+            },
+            {
+                "question": "You receive an urgent email from your 'CEO' asking for a wire transfer. What do you do?",
+                "options": ["A) Process it immediately", "B) Verify via a known, alternative communication channel", "C) Forward it to a colleague", "D) Reply asking for more details"],
+                "answer": "B"
+            },
+            {
+                "question": "What is the primary purpose of a VPN in a corporate setting?",
+                "options": ["A) To speed up internet connection", "B) To encrypt internet traffic and protect data in transit", "C) To prevent physical hardware theft", "D) To block all incoming emails"],
+                "answer": "B"
+            }
+        ]
+
+    def deliver_quiz(self):
+        print("========================================")
+        print("       SECURITY AWARENESS QUIZ          ")
+        print("========================================\n")
+        
+        for idx, q in enumerate(self.questions):
+            print(f"Question {idx + 1}: {q['question']}")
+            for opt in q['options']:
+                print(opt)
+            
+            user_answer = input("\nYour answer (A/B/C/D): ").strip().upper()
+            if user_answer == q['answer']:
+                print("[+] Correct!\n")
+                self.score += 1
+            else:
+                print(f"[-] Incorrect. The correct answer was {q['answer']}.\n")
+            time.sleep(1)
+            
+    def generate_report(self):
+        print("========================================")
+        print("          ASSESSMENT REPORT             ")
+        print("========================================")
+        print(f"Total Score: {self.score} out of {len(self.questions)}")
+        percentage = (self.score / len(self.questions)) * 100
+        print(f"Accuracy: {percentage:.2f}%\n")
+        
+        if percentage == 100:
+            print("Status: Excellent. User demonstrates strong security awareness.")
+        elif percentage >= 66:
+            print("Status: Satisfactory. Review basic phishing and password hardening protocols.")
+        else:
+            print("Status: Needs Improvement. Mandatory interactive security training recommended.")
+
+if __name__ == "__main__":
+    quiz = SecurityQuiz()
+    quiz.deliver_quiz()
+    quiz.generate_report()
